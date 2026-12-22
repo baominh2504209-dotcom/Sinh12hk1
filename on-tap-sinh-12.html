@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Sinh Học 12 – Đề 1 & Đề 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-soft: #f8faf9;
+      --text: #182220;
+      --text-muted: #5a6b67;
+      --border: #dce5e2;
+      --primary: #0f766e;
+      --primary-hover: #0d5e58;
+      --primary-soft: #e6f4f2;
+      --accent: #2563eb;
+      --ok: #15803d;
+      --ok-bg: #eaf8ef;
+      --ok-border: #86efac;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --shadow: 0 8px 24px rgba(15, 35, 30, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1514;
+      --surface: #17201e;
+      --surface-soft: #1d2826;
+      --text: #e9f1ef;
+      --text-muted: #98aba6;
+      --border: #2a3936;
+      --primary: #2dd4bf;
+      --primary-hover: #14b8a6;
+      --primary-soft: #12332f;
+      --accent: #60a5fa;
+      --ok: #4ade80;
+      --ok-bg: #112a1c;
+      --ok-border: #166534;
+      --bad: #f87171;
+      --bad-bg: #2e1515;
+      --bad-border: #7f1d1d;
+      --warn: #fbbf24;
+      --warn-bg: #2c220c;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-group {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    [data-theme="dark"] .mode-btn.active {
+      color: #0b1614;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0b1614;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+
+    [data-theme="dark"] .btn-primary:hover {
+      color: #0b1614;
+    }
+
+    .layout {
+      max-width: 1120px;
+      margin: 22px auto 64px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; position: static !important; }
+    }
+
+    .result-banner {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-banner.show { display: block; }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .score-big {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .score-grid { grid-template-columns: 1fr; }
+    }
+
+    .score-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .score-pill strong { display: block; font-size: 16px; margin-top: 2px; }
+
+    .section-header {
+      margin: 26px 0 12px;
+      padding: 12px 16px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .section-header:first-child { margin-top: 0; }
+    .section-header h2 { font-size: 16px; font-weight: 700; color: var(--text); }
+    .section-header span { font-size: 12.5px; color: var(--text-muted); }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 86px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .q-src { font-size: 11.5px; color: var(--text-muted); }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .img-slot {
+      border: 1.5px dashed var(--border);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .img-slot-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .img-slot code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .img-slot img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .img-upload-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .img-upload-btn:hover { background: var(--primary-soft); }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 13.5px;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .data-table th {
+      background: var(--surface-soft);
+      font-weight: 600;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    @media (max-width: 640px) {
+      .options { grid-template-columns: 1fr; }
+    }
+
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      transition: all 0.12s ease;
+    }
+
+    .opt:hover:not(.locked) { border-color: var(--primary); }
+    .opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .opt.correct { border-color: var(--ok-border); background: var(--ok-bg); color: var(--text); }
+    .opt.wrong { border-color: var(--bad-border); background: var(--bad-bg); color: var(--text); }
+
+    .opt-letter {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .opt.selected .opt-letter { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [data-theme="dark"] .opt.selected .opt-letter { color: #0b1614; }
+    .opt.correct .opt-letter { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .opt.wrong .opt-letter { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+    .tf-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .tf-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .tf-row { grid-template-columns: 1fr; }
+    }
+
+    .tf-row.correct { border-color: var(--ok-border); background: var(--ok-bg); }
+    .tf-row.wrong { border-color: var(--bad-border); background: var(--bad-bg); }
+
+    .tf-btns { display: inline-flex; gap: 6px; }
+
+    .tf-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tf-btn.selected-t { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .tf-btn.selected-f { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .tf-btn.selected-t,
+    [data-theme="dark"] .tf-btn.selected-f { color: #0b1614; }
+
+    .sa-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sa-input {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 210px;
+      outline: none;
+    }
+
+    .sa-input:focus { border-color: var(--primary); }
+    .sa-input.correct { border-color: var(--ok-border); background: var(--ok-bg); }
+    .sa-input.wrong { border-color: var(--bad-border); background: var(--bad-bg); }
+
+    .explain {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border-left: 3px solid var(--primary);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .explain strong { color: var(--primary); }
+
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .progress-text { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
+
+    .progress-bar {
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .nav-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 10px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .nav-num {
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-num.done { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .nav-num.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .nav-num.partial { background: var(--warn); border-color: var(--warn); color: #fff; }
+    .nav-num.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .sidebar-actions .btn { width: 100%; justify-content: center; padding: 10px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">S12</div>
+        <div>
+          <h1>Ôn Tập Sinh Học 12 – HKI</h1>
+          <span>THPT Chuyên Lê Quý Đôn · Trộn đề &amp; chấm điểm theo thang Bộ GD&amp;ĐT</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="mode-group" role="tablist">
+          <button class="mode-btn" data-mode="de1">Đề 1</button>
+          <button class="mode-btn" data-mode="de2">Đề 2</button>
+          <button class="mode-btn active" data-mode="mix">Trộn cả 2</button>
+        </div>
+        <button class="btn" id="shuffleBtn" title="Trộn lại thứ tự câu và đáp án A/B/C/D">🔀 Trộn đề mới</button>
+        <button class="btn" id="themeBtn" title="Đổi nền sáng / tối">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section>
+      <div class="result-banner" id="resultBanner">
+        <div class="result-top">
+          <div>
+            <div class="score-big" id="totalScore">0,00 / 10,00</div>
+            <div class="score-sub" id="scoreNote"></div>
+          </div>
+          <button class="btn btn-primary" id="retryBtn">↺ Làm lại &amp; trộn mới</button>
+        </div>
+        <div class="score-grid">
+          <div class="score-pill">Phần I (Trắc nghiệm)<strong id="p1Score">0,00</strong></div>
+          <div class="score-pill">Phần II (Đúng/Sai)<strong id="p2Score">0,00</strong></div>
+          <div class="score-pill">Phần III (Trả lời ngắn)<strong id="p3Score">0,00</strong></div>
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+
+    <aside class="sidebar">
+      <h3>Bảng câu hỏi</h3>
+      <div class="progress-text" id="progressText">Đã làm 0/0 câu</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="nav-label">Phần I – Trắc nghiệm</div>
+      <div class="nav-grid" id="navP1"></div>
+
+      <div class="nav-label">Phần II – Đúng / Sai</div>
+      <div class="nav-grid" id="navP2"></div>
+
+      <div class="nav-label">Phần III – Trả lời ngắn</div>
+      <div class="nav-grid" id="navP3"></div>
+
+      <div class="sidebar-actions">
+        <button class="btn btn-primary" id="submitBtn">✓ Nộp bài &amp; chấm điểm</button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const DATA = {
+      p1: [
+        // --- ĐỀ 1 ---
+        {
+          id: "d1-p1-1", src: "Đề 1",
+          q: "Phân tử nào sau đây có đơn phân khác với các phân tử còn lại?",
+          opts: ["DNA.", "tRNA.", "mRNA.", "rRNA."],
+          ans: "DNA.",
+          exp: "DNA cấu tạo từ các deoxyribonucleotide (đường deoxyribose, có T), còn tRNA, mRNA, rRNA đều là RNA cấu tạo từ ribonucleotide (đường ribose, có U)."
+        },
+        {
+          id: "d1-p1-2", src: "Đề 1",
+          q: "Quá trình sinh học nào sau đây thỏa mãn 2 đặc điểm: diễn ra trên khuôn mẫu DNA, nếu có sai sót thì thường không phải là nguyên nhân trực tiếp dẫn đến đột biến gene?",
+          opts: ["Dịch mã.", "Phiên mã.", "Tự tái bản.", "Phiên mã ngược."],
+          ans: "Phiên mã.",
+          exp: "Phiên mã dùng khuôn DNA nhưng sai sót chỉ tạo mRNA lỗi tạm thời, không làm thay đổi trình tự DNA (không gây đột biến gene)."
+        },
+        {
+          id: "d1-p1-3", src: "Đề 1",
+          q: "Kháng sinh kasugamycin ức chế sự liên kết của phức hệ fMet-tRNA vào ribosome. Loại kháng sinh này sẽ dừng quá trình dịch mã của vi khuẩn ở giai đoạn nào?",
+          opts: ["Giai đoạn hoạt hóa amino acid.", "Giai đoạn khởi đầu.", "Giai đoạn kéo dài.", "Giai đoạn kết thúc."],
+          ans: "Giai đoạn khởi đầu.",
+          exp: "Phức hệ fMet-tRNA gắn vào bộ ba mở đầu AUG trên mRNA tại ribosome ở giai đoạn khởi đầu dịch mã."
+        },
+        {
+          id: "d1-p1-4", src: "Đề 1",
+          q: "Trong quá trình tái bản DNA, nếu các nucleotide tự do được đánh dấu phóng xạ thì trong các DNA con được tạo ra, tỉ lệ các phân tử DNA mang phóng xạ là bao nhiêu %?",
+          opts: ["100%.", "75%.", "50%.", "25%."],
+          ans: "100%.",
+          exp: "Theo nguyên tắc bán bảo tồn, mỗi phân tử DNA con đều có 1 mạch cũ và 1 mạch mới tổng hợp từ nu tự do mang phóng xạ → 100% DNA con mang phóng xạ."
+        },
+        {
+          id: "d1-p1-5", src: "Đề 1",
+          q: "Hệ gene vùng nhân của vi khuẩn E. coli bé hơn rất nhiều so với hệ gene trong nhân tế bào của người, nhưng thời gian sao chép toàn bộ hệ gene của nó lại không thể nhanh hơn chừng ấy lần khi so với thời gian sao chép toàn bộ hệ gene của người. Nội dung nào sau đây có thể góp phần giải thích cho vấn đề này?",
+          opts: [
+            "Hoạt tính enzyme DNA polymerase của người tốt hơn so với enzyme vi khuẩn.",
+            "Hệ gene người có nhiều đơn vị sao chép DNA hơn hệ gene vi khuẩn.",
+            "DNA người sao chép theo nguyên tắc bán bảo tồn, còn vi khuẩn thì không.",
+            "Các nguyên liệu sao chép ở người là phong phú hơn vi khuẩn."
+          ],
+          ans: "Hệ gene người có nhiều đơn vị sao chép DNA hơn hệ gene vi khuẩn.",
+          exp: "Vi khuẩn chỉ có 1 điểm khởi đầu sao chép (1 đơn vị tái bản), còn sinh vật nhân thực như người có rất nhiều đơn vị sao chép hoạt động đồng thời."
+        },
+        {
+          id: "d1-p1-6", src: "Đề 1",
+          q: "Codon 5'UUU3' chỉ quy định amino acid loại phenylalanine mà không quy định amino acid khác. Đây là tính chất nào của mã di truyền?",
+          opts: ["Tính phổ biến.", "Tính thoái hóa.", "Tính đặc hiệu.", "Tính chất mã bộ ba."],
+          ans: "Tính đặc hiệu.",
+          exp: "Một bộ ba chỉ mã hóa cho một loại amino acid duy nhất gọi là tính đặc hiệu."
+        },
+        {
+          id: "d1-p1-7", src: "Đề 1",
+          q: "Ở người, đột biến xảy ra tại tế bào nào sau đây thì allele đột biến có thể di truyền cho đời con?",
+          opts: ["Tế bào gan.", "Tế bào cơ.", "Tế bào mầm sinh dục.", "Tế bào biểu bì."],
+          ans: "Tế bào mầm sinh dục.",
+          exp: "Chỉ đột biến ở tế bào mầm sinh dục (qua giảm phân tạo giao tử) mới có thể truyền cho đời con qua sinh sản hữu tính."
+        },
+        {
+          id: "d1-p1-8", src: "Đề 1",
+          q: "Khi xảy ra trong vùng mã hóa của gene, dạng đột biến điểm nào sau đây thường làm thay đổi khung đọc từ vị trí đột biến trở về sau?\n(1) Thay thế một cặp nucleotide; (2) Mất một cặp nucleotide; (3) Thêm một cặp nucleotide.",
+          opts: ["Chỉ dạng 3.", "Dạng 1 và 3.", "Dạng 2 và 3.", "Chỉ dạng 2."],
+          ans: "Dạng 2 và 3.",
+          exp: "Mất hoặc thêm 1 cặp nucleotide làm dịch khung đọc mã di truyền từ vị trí đột biến trở về sau."
+        },
+        {
+          id: "d1-p1-9", src: "Đề 1",
+          q: "Bước nào sau đây không thuộc quy trình của kĩ thuật chuyển gene?",
+          opts: [
+            "Tạo DNA tái tổ hợp.",
+            "Gây biến tính DNA tái tổ hợp.",
+            "Đưa DNA tái tổ hợp vào trong tế bào nhận.",
+            "Phân lập dòng tế bào chứa DNA tái tổ hợp."
+          ],
+          ans: "Gây biến tính DNA tái tổ hợp.",
+          exp: "Quy trình chuyển gene gồm 3 bước: tạo DNA tái tổ hợp, đưa vào tế bào nhận, phân lập dòng tế bào mang DNA tái tổ hợp."
+        },
+        {
+          id: "d1-p1-10", src: "Đề 1",
+          q: "Trong kỹ thuật di truyền, gene đánh dấu gắn vào thể truyền có tác dụng gì?",
+          opts: [
+            "Để chuyển DNA tái tổ hợp vào tế bào được dễ dàng.",
+            "Để tế bào nhận phát hiện DNA ngoại lai.",
+            "Để enzyme restrictase cắt đúng vị trí trên thể truyền.",
+            "Để dễ dàng phát hiện ra các tế bào đã tiếp nhận thành công DNA tái tổ hợp."
+          ],
+          ans: "Để dễ dàng phát hiện ra các tế bào đã tiếp nhận thành công DNA tái tổ hợp.",
+          exp: "Gene đánh dấu (như gene kháng kháng sinh) giúp nhận biết và sàng lọc tế bào nhận đã tiếp nhận DNA tái tổ hợp."
+        },
+        {
+          id: "d1-p1-11", src: "Đề 1",
+          q: "Thuật ngữ nào sau đây tương đương với thuật ngữ “nhân tố di truyền” được Mendel đề cập?",
+          opts: ["Kiểu hình.", "Kiểu gene.", "Tính trạng.", "Gene."],
+          ans: "Gene.",
+          exp: "“Nhân tố di truyền” trong học thuyết của Mendel chính là khái niệm “gene” hiện đại."
+        },
+        {
+          id: "d1-p1-12", src: "Đề 1",
+          q: "Ở đậu Hà Lan, hoa tím (A) trội hoàn toàn so với hoa trắng (a). Phép lai nào sau đây là phép lai giữa hai dòng thuần chủng khác nhau?",
+          opts: ["AA × Aa.", "AA × aa.", "aa × aa.", "Aa × aa."],
+          ans: "AA × aa.",
+          exp: "Hai dòng thuần chủng khác nhau về kiểu gene và kiểu hình là đồng hợp trội (AA) × đồng hợp lặn (aa)."
+        },
+        {
+          id: "d1-p1-13", src: "Đề 1",
+          q: "Trong mỗi giao tử bình thường của người có bao nhiêu bộ nhiễm sắc thể đơn bội?",
+          opts: ["1.", "2.", "23.", "46."],
+          ans: "1.",
+          exp: "Hỏi số “bộ” NST đơn bội (n): giao tử bình thường có 1 bộ NST đơn bội (gồm 23 chiếc)."
+        },
+        {
+          id: "d1-p1-14", src: "Đề 1",
+          q: "Ở kì giữa của nguyên phân, bộ nhiễm sắc thể được quan sát rõ nhất về hình dạng, kích thước và số lượng. Nguyên nhân nào dẫn đến điều này?",
+          opts: [
+            "Các NST tồn tại thành từng cặp tương đồng.",
+            "Tổng số NST trong tế bào thường là số chẵn.",
+            "Các NST lúc này ở trạng thái kép và đóng xoắn cực đại.",
+            "NST có đơn vị cấu tạo theo chiều dọc là các nucleosome."
+          ],
+          ans: "Các NST lúc này ở trạng thái kép và đóng xoắn cực đại.",
+          exp: "Ở kì giữa, NST co xoắn cực đại (ngắn nhất, dày nhất) và xếp thành 1 hàng ở mặt phẳng xích đạo nên dễ quan sát nhất."
+        },
+        {
+          id: "d1-p1-15", src: "Đề 1",
+          q: "Bộ NST của ruồi giấm gồm có 3 cặp NST thường và một cặp NST giới tính (XX hoặc XY). Nếu các NST thường kí hiệu là AA, BB, CC thì bộ NST nào sau đây có thể là của một giao tử bình thường ở loài này?",
+          opts: ["ABCX.", "AABX.", "ABCXY.", "AABBCCXY."],
+          ans: "ABCX.",
+          exp: "Giao tử bình thường mang bộ NST đơn bội n: 1 chiếc mỗi cặp NST thường (A, B, C) và 1 NST giới tính (X hoặc Y)."
+        },
+        {
+          id: "d1-p1-16", src: "Đề 1",
+          q: "Màu sắc trên vỏ củ hành do hai cặp gene Ss và Rr quy định, chúng phân li độc lập với nhau. Trong đó kiểu gene có S-R- cho màu đỏ; S-rr cho màu vàng; vắng mặt S, sắc tố không biểu hiện nên có màu trắng. Tỉ lệ kiểu hình ở đời con khi lai giữa các cây có kiểu gene SsRR và ssrr sẽ như thế nào?",
+          opts: ["100% đỏ.", "1 đỏ : 1 vàng.", "1 đỏ : 1 trắng.", "1 trắng : 2 đỏ : 1 vàng."],
+          ans: "1 đỏ : 1 trắng.",
+          exp: "SsRR × ssrr → (1/2 Ss : 1/2 ss) × 1 Rr → 1/2 SsRr (đỏ) : 1/2 ssRr (trắng)."
+        },
+        {
+          id: "d1-p1-17", src: "Đề 1",
+          q: "Ở một giống thỏ, lông trắng (A) là trội hoàn toàn so với lông màu (a); màu lông lại do một locus gene độc lập khác chi phối, trong đó lông đen (B) trội hoàn toàn so với lông xám (b). Phép lai AaBb × aabb nếu thu được một lượng lớn cá thể đời con thì dự kiến nhóm này có tỉ lệ kiểu hình ra sao?",
+          opts: [
+            "2 trắng : 1 đen : 1 xám.",
+            "2 xám : 1 đen : 1 trắng.",
+            "2 đen : 1 xám : 1 trắng.",
+            "3 trắng : 1 đen."
+          ],
+          ans: "2 trắng : 1 đen : 1 xám.",
+          exp: "AaBb × aabb → 1 AaBb (trắng) : 1 Aabb (trắng) : 1 aaBb (đen) : 1 aabb (xám) → 2 trắng : 1 đen : 1 xám."
+        },
+        {
+          id: "d1-p1-18", src: "Đề 1",
+          q: "Ở chuột, sắc tố màu lông được biểu hiện bởi locus B/b (B đen trội hoàn toàn so với b nâu). Dải màu lông được gây ra bởi locus A/a (A tạo dải khiến đen→xám, nâu→be; a không tạo dải). Cặp bố mẹ nào sau đây có thể cho đời con có tỉ lệ kiểu hình 3 đen : 3 xám : 1 be : 1 nâu?",
+          opts: ["AaBb và AaBb.", "AaBb và aaBb.", "AaBb và Aabb.", "AABb và aaBB."],
+          ans: "AaBb và aaBb.",
+          exp: "Tỉ lệ (3 đen + 3 xám) : (1 be + 1 nâu) = 3:1 → Bb × Bb. Tỉ lệ (3 xám + 1 be) : (3 đen + 1 nâu) = 1:1 → Aa × aa. Vậy P: AaBb × aaBb."
+        },
+
+        // --- ĐỀ 2 ---
+        {
+          id: "d2-p1-1", src: "Đề 2",
+          q: "Trong quá trình tái bản DNA, nucleotide loại A trên mạch khuôn bắt cặp bổ sung với nucleotide tự do loại nào?",
+          opts: ["G.", "C.", "A.", "T."],
+          ans: "T.",
+          exp: "Theo nguyên tắc bổ sung trong tái bản DNA: A trên mạch khuôn liên kết với T tự do."
+        },
+        {
+          id: "d2-p1-2", src: "Đề 2",
+          q: "Tế bào của nhóm sinh vật nào sau thường không có khả năng cắt intron, nối exon để tạo ra phân tử mRNA hoàn thiện từ mRNA sơ khai?",
+          opts: ["Vi khuẩn.", "Nấm.", "Động vật.", "Thực vật."],
+          ans: "Vi khuẩn.",
+          exp: "Vi khuẩn là sinh vật nhân sơ, gene không phân mảnh nên mRNA không trải qua cắt intron, nối exon."
+        },
+        {
+          id: "d2-p1-3", src: "Đề 2",
+          q: "Trong operon lac ở E. coli, vùng vận hành (O) là vùng DNA có chức năng nào sau đây?",
+          opts: [
+            "mã hóa các enzyme tham gia chuyển hóa lactose.",
+            "là vị trí liên kết của protein điều hòa.",
+            "là vị trí RNA polymerase nhận biết để khởi đầu phiên mã.",
+            "mang thông tin mã hóa protein điều hòa."
+          ],
+          ans: "là vị trí liên kết của protein điều hòa.",
+          exp: "Vùng vận hành (O – Operator) là nơi protein ức chế gắn vào để ngăn cản phiên mã các gene cấu trúc."
+        },
+        {
+          id: "d2-p1-4", src: "Đề 2",
+          q: "Khi môi trường có lactose, vì sao protein điều hòa của operon lac ở E. coli giảm khả năng liên kết với vùng vận hành?",
+          opts: [
+            "Tế bào ngừng tổng hợp protein điều hòa.",
+            "Gene mã hóa protein điều hòa ngừng phiên mã.",
+            "Allolactose liên kết với protein điều hòa, làm thay đổi cấu hình của protein.",
+            "Lactose hoạt hóa phản ứng phân hủy protein điều hòa."
+          ],
+          ans: "Allolactose liên kết với protein điều hòa, làm thay đổi cấu hình của protein.",
+          exp: "Lactose (chuyển thành allolactose) gắn vào protein điều hòa làm đổi cấu hình không gian khiến nó không bám được vào vùng O."
+        },
+        {
+          id: "d2-p1-5", src: "Đề 2",
+          q: "Ở người, một đột biến thay thế một cặp nucleotide trong gene FGFR3 tạo ra allele A gây chứng loạn sản sụn. Chỉ một bản sao của allele A đã đủ để biểu hiện tính trạng. Kí hiệu a là allele bình thường. Một người mắc chứng loạn sản sụn có mẹ bình thường thì theo lí thuyết, người này sẽ có kiểu gene nào?",
+          opts: ["Aa.", "AA.", "Aa hoặc aa.", "Aa hoặc AA."],
+          ans: "Aa.",
+          exp: "Mẹ bình thường có kiểu gene aa nên truyền 1 allele a cho con. Con bị bệnh nên phải nhận allele A từ bố → kiểu gene là Aa."
+        },
+        {
+          id: "d2-p1-6", src: "Đề 2",
+          q: "Trong các trường hợp sau, sinh vật nào được tạo ra thông qua biến đổi vật chất di truyền bằng công nghệ gene?",
+          opts: [
+            "Cừu Dolly – động vật có vú nhân bản vô tính đầu tiên.",
+            "Cây lúa vàng GR2E có khả năng tích lũy β-carotene trong nội nhũ hạt.",
+            "Cây dưa hấu tam bội không hạt.",
+            "Giống lúa lai TH3-3 tạo ra từ phép lai giữa hai dòng lúa T1S-96 và R3."
+          ],
+          ans: "Cây lúa vàng GR2E có khả năng tích lũy β-carotene trong nội nhũ hạt.",
+          exp: "Lúa vàng GR2E là cây chuyển gene (công nghệ gene). Cừu Dolly là nhân bản vô tính, dưa hấu tam bội là đa bội hóa, lúa TH3-3 là lai giống."
+        },
+        {
+          id: "d2-p1-7", src: "Đề 2",
+          q: "Hình dưới đây minh họa quá trình tạo plasmid tái tổ hợp mang trình tự mã hóa insulin người. Phương án nào xác định đúng enzyme A, enzyme B và vai trò của chúng?",
+          imgSlot: { id: "d2-p1-7", label: "Hình plasmid cắt nối (Đề 2, trang 1)", file: "img/de2-p1-cau7.png" },
+          opts: [
+            "A là enzyme cắt giới hạn, cắt DNA tại vị trí đặc hiệu; B là DNA ligase, nối các đoạn DNA.",
+            "A là helicase, tháo xoắn DNA; B là DNA polymerase, tổng hợp DNA.",
+            "A là DNA polymerase, tổng hợp DNA; B là enzyme cắt giới hạn, cắt DNA tại vị trí đặc hiệu.",
+            "A là DNA ligase, nối các đoạn DNA; B là enzyme cắt giới hạn, cắt DNA tại vị trí đặc hiệu."
+          ],
+          ans: "A là enzyme cắt giới hạn, cắt DNA tại vị trí đặc hiệu; B là DNA ligase, nối các đoạn DNA.",
+          exp: "Enzyme A cắt plasmid tạo đầu dính (restrictase / enzyme cắt giới hạn); enzyme B nối đoạn gene insulin vào plasmid (DNA ligase)."
+        },
+        {
+          id: "d2-p1-8", src: "Đề 2",
+          q: "Một đột biến điểm xảy ra trong vùng mã hóa của một gene đã dẫn đến thay đổi duy nhất một amino acid trong chuỗi polypeptide do gene mã hóa, còn các vị trí khác không đổi. Dạng đột biến nào sau đây là phù hợp nhất với mô tả? (Trong các phương án, nucleotide đứng trước dấu gạch ngang thuộc mạch khuôn.)",
+          opts: [
+            "Mất một cặp nucleotide loại A-T.",
+            "Thêm một cặp nucleotide loại G-C.",
+            "Thay cặp T-A bằng cặp A-T.",
+            "Thay cặp T-A bằng cặp G-C."
+          ],
+          ans: "Thay cặp T-A bằng cặp G-C.",
+          exp: "Lưu ý: Mất/thêm (A, B) gây dịch khung nên loại. Hai đáp án C và D đều là thay thế 1 cặp nu — trong dữ kiện đề rút gọn không cho sẵn bộ ba cụ thể, bạn nên đối chiếu lại đáp án gốc của giáo viên cho câu này."
+        },
+        {
+          id: "d2-p1-9", src: "Đề 2",
+          q: "Phương án điều trị nào sau đây không phải là biện pháp thuộc liệu pháp gene?",
+          opts: [
+            "Bổ sung một bản sao gene có chức năng vào tế bào của người bệnh.",
+            "Chỉnh sửa gene trong tế bào gốc tạo máu để phục hồi chức năng bị suy giảm.",
+            "Biến đổi gene của tế bào miễn dịch để tế bào nhận biết và tấn công tế bào ung thư.",
+            "Chiếu tia X năng lượng cao để tiêu diệt tế bào ung thư."
+          ],
+          ans: "Chiếu tia X năng lượng cao để tiêu diệt tế bào ung thư.",
+          exp: "Chiếu tia X là xạ trị, không tác động hay thay thế gene trong tế bào người bệnh."
+        },
+        {
+          id: "d2-p1-10", src: "Đề 2",
+          q: "Mỗi chromatid của một nhiễm sắc thể trong nhân tế bào sinh vật nhân thực có cấu tạo chủ yếu từ những thành phần nào?",
+          opts: [
+            "Một phân tử DNA mạch kép dạng vòng liên kết với protein histone.",
+            "Một phân tử DNA mạch kép dạng thẳng liên kết chủ yếu với RNA.",
+            "Nhiều phân tử DNA mạch đơn liên kết với protein histone.",
+            "Một phân tử DNA mạch kép dạng thẳng liên kết với protein, chủ yếu là histone."
+          ],
+          ans: "Một phân tử DNA mạch kép dạng thẳng liên kết với protein, chủ yếu là histone.",
+          exp: "DNA trong nhân sinh vật nhân thực là mạch kép dạng thẳng, liên kết với protein chủ yếu là histone."
+        },
+        {
+          id: "d2-p1-11", src: "Đề 2",
+          q: "Vị trí xác định của một gene trên NST được gọi là gì?",
+          opts: ["tâm động.", "nucleosome.", "chromatid.", "locus."],
+          ans: "locus.",
+          exp: "Locus là vị trí xác định của một gene trên nhiễm sắc thể."
+        },
+        {
+          id: "d2-p1-12", src: "Đề 2",
+          q: "Ở một loài Thú, màu lông do một gene trên NST thường quy định. Các allele A1, A2, A3, A4 lần lượt quy định lông đen, vàng, hồng, trắng. Thứ tự trội hoàn toàn là A1 > A2 > A3 > A4. Phép lai nào cho đời con có tỉ lệ kiểu hình 2 đen : 1 vàng : 1 hồng?",
+          opts: ["A1A4 × A2A3.", "A2A3 × A3A3.", "A1A2 × A2A3.", "A1A3 × A1A3."],
+          ans: "A1A4 × A2A3.",
+          exp: "A1A4 × A2A3 → A1A2 (đen) : A1A3 (đen) : A2A4 (vàng) : A3A4 (hồng) = 2 đen : 1 vàng : 1 hồng."
+        },
+        {
+          id: "d2-p1-13", src: "Đề 2",
+          q: "Trước khi thực hiện các phép lai một cặp tính trạng ở đậu Hà Lan, Mendel đã chuẩn bị vật liệu thí nghiệm bằng cách nào?",
+          opts: [
+            "Đề xuất giả thuyết về sự phân li của các nhân tố di truyền.",
+            "Cho các cây F1 tự thụ phấn, thu được F2.",
+            "Xác định tỉ lệ kiểu hình ở F2.",
+            "Tạo các dòng thuần chủng về từng tính trạng khảo sát."
+          ],
+          ans: "Tạo các dòng thuần chủng về từng tính trạng khảo sát.",
+          exp: "Mendel bắt đầu bằng cách tạo các dòng thuần chủng bằng tự thụ phấn qua nhiều thế hệ."
+        },
+        {
+          id: "d2-p1-14", src: "Đề 2",
+          q: "Khi nghiên cứu màu hạt ở lúa mì, Nilsson-Ehle lai một dòng thuần hạt đỏ đậm với một dòng thuần hạt trắng, thu được F1 có màu hạt trung gian. Cho F1 tự thụ phấn, ở F2 phân biệt được 7 mức màu hạt, từ trắng đến đỏ đậm. Theo mô hình tương tác cộng gộp này, có bao nhiêu locus chi phối màu hạt trong phép lai?",
+          opts: ["2.", "3.", "4.", "7."],
+          ans: "3.",
+          exp: "Số mức kiểu hình ở F2 là 2n + 1 = 7 → n = 3 locus gene."
+        },
+        {
+          id: "d2-p1-15", src: "Đề 2",
+          q: "Để kiểm tra dự đoán cá thể F1 dị hợp tạo hai loại giao tử với tỉ lệ bằng nhau, Mendel cho F1 lai với cá thể đồng hợp lặn. Phép lai này được gọi là gì?",
+          opts: ["Lai thuận nghịch.", "Lai phân tích.", "Tự thụ phấn.", "Lai khác dòng."],
+          ans: "Lai phân tích.",
+          exp: "Lai phân tích là phép lai giữa cá thể mang tính trạng trội (hoặc dị hợp) với cá thể đồng hợp lặn."
+        },
+        {
+          id: "d2-p1-16", src: "Đề 2",
+          q: "Xét chuỗi chuyển hóa: Chất A --(Enzyme A/Gene A)--> Chất B --(Enzyme B/Gene B)--> Chất D --(Enzyme D/Gene D)--> Sản phẩm P. Bệnh A, B hoặc D xuất hiện tương ứng khi chất A, B hoặc D tích lũy do bước chuyển hóa tiếp theo bị chặn. Người chuyển hóa được A thành P không mắc bệnh. Theo lí thuyết, phát biểu nào sau đây sai?",
+          opts: [
+            "Những người mắc bệnh B có tối đa sáu kiểu gene khác nhau.",
+            "Một người mắc bệnh A và một người mắc bệnh D có thể sinh con không mắc bệnh nào đang xét.",
+            "Một người mắc bệnh A và một người mắc bệnh B có thể sinh con mắc đồng thời cả bệnh A và bệnh B.",
+            "Hai người không mắc bệnh có thể sinh con mắc bệnh A và đồng hợp lặn ở cả ba locus."
+          ],
+          ans: "Một người mắc bệnh A và một người mắc bệnh B có thể sinh con mắc đồng thời cả bệnh A và bệnh B.",
+          exp: "Nếu kiểu gene là aa bb -- thì bước tạo chất B bị chặn ngay từ đầu, chỉ tích lũy chất A (mắc bệnh A), không có chất B để tích lũy nên không thể mắc đồng thời bệnh B."
+        },
+        {
+          id: "d2-p1-17", src: "Đề 2",
+          q: "Thực hiện phép lai AaBbDD × AaBbdd. Biết các gene phân li độc lập, quá trình giảm phân và thụ tinh diễn ra bình thường. Theo lí thuyết, kiểu gene nào sau đây chiếm tỉ lệ lớn nhất trong các cá thể F1?",
+          opts: ["AABbDd.", "AaBbDd.", "AaBBDd.", "AABBDd."],
+          ans: "AaBbDd.",
+          exp: "Aa × Aa → 1/2 Aa; Bb × Bb → 1/2 Bb; DD × dd → 1 Dd. Tỉ lệ AaBbDd = 1/2 × 1/2 × 1 = 1/4 (lớn nhất)."
+        },
+        {
+          id: "d2-p1-18", src: "Đề 2",
+          q: "Ở hoa mõm sói, cho cây hoa đỏ lai với cây hoa trắng, thu được F1. Cho F1 tự thụ phấn để tạo F2. Tổ hợp điều kiện nào sau đây là cần thiết để kết quả F2 nghiệm đúng tỉ lệ 1 hoa đỏ : 2 hoa hồng : 1 hoa trắng?\n(1) Màu hoa do một gene có hai allele quy định, trong đó hoa đỏ trội hoàn toàn so với hoa trắng.\n(2) Số lượng cá thể của F2 phải đủ lớn và các kiểu gene ở F2 có sức sống như nhau.\n(3) Quá trình giảm phân diễn ra bình thường, không có đột biến xảy ra.\n(4) Khả năng thụ tinh của các giao tử khác nhau là tương đương nhau.",
+          opts: ["(1), (2) và (3).", "(2), (3) và (4).", "(1), (3) và (4).", "(1), (2) và (4)."],
+          ans: "(2), (3) và (4).",
+          exp: "Tỉ lệ 1 đỏ : 2 hồng : 1 trắng là trội không hoàn toàn, nên phát biểu (1) “trội hoàn toàn” là sai."
+        }
+      ],
+
+      p2: [
+        // --- ĐỀ 1 ---
+        {
+          id: "d1-p2-1", src: "Đề 1",
+          q: "Ở Đậu thơm (Lathyrus odoratus), màu sắc hoa do sự tác động của hai gene phân li độc lập. Các allele trội A, B lần lượt mã hóa enzyme A, B chuyển hóa TC1 (trắng) → TC2 (trắng) → Sắc tố tím; allele lặn a, b mất chức năng. Đem giao phấn giữa hai dòng hoa trắng (P) thu được F1 xuất hiện 100% hoa tím. Đem F1 giao phấn với các cây hoa trắng có kiểu gene aabb, thu được Fa. Theo lí thuyết, mỗi phát biểu sau là đúng hay sai?",
+          imgSlot: { id: "d1-p2-1", label: "Sơ đồ chuyển hóa sắc tố tím (Đề 1, trang 2)", file: "img/de1-p2-cau1.png" },
+          items: [
+            { k: "a", text: "Các cây P thuộc hai dòng thuần chủng khác nhau.", ans: true, exp: "P: AAbb × aaBB → F1 100% AaBb (hoa tím)." },
+            { k: "b", text: "Tỉ lệ kiểu hình ở Fa là 3 trắng : 1 tím.", ans: true, exp: "AaBb × aabb → 1 AaBb (tím) : 3 (Aabb, aaBb, aabb) (trắng)." },
+            { k: "c", text: "Nếu cho các cây F1 tự thụ phấn, đời con dự kiến thu được ít hơn 50% hoa tím.", ans: false, exp: "F1 tự thụ cho 9/16 = 56,25% hoa tím (> 50%)." },
+            { k: "d", text: "Nếu đem F1 giao phấn với một trong hai dòng hoa trắng P, đời con sẽ không có hoa trắng.", ans: false, exp: "Ví dụ AaBb × AAbb → 1/2 tím (A-B-) : 1/2 trắng (A-bb)." }
+          ]
+        },
+        {
+          id: "d1-p2-2", src: "Đề 1",
+          q: "Operon lac là operon cần thiết cho quá trình hấp thu và chuyển hóa đường lactose ở vi khuẩn E. coli. Đồ thị mô tả mức độ biểu hiện (lượng mRNA) của 3 gene cấu trúc Z, Y, A và gene lacI qua 5 lần đo (kí hiệu M, N, P, Q). Đường lactose chỉ được bổ sung một lần duy nhất trong suốt thí nghiệm. Từ kết quả thí nghiệm, mỗi phát biểu sau là đúng hay sai?",
+          imgSlot: { id: "d1-p2-2", label: "Đồ thị mức độ biểu hiện gene M, N, P, Q (Đề 1, trang 3)", file: "img/de1-p2-cau2.png" },
+          items: [
+            { k: "a", text: "Lần đo thứ nhất diễn ra khi môi trường chưa bổ sung lactose, các lần đo tiếp theo diễn ra khi môi trường đã bổ sung lactose.", ans: true, exp: "Lần 1: M, N, P biểu hiện rất thấp (chưa lactose); lần 2–5 tăng mạnh (đã bổ sung)." },
+            { k: "b", text: "Gene Q có thể biểu hiện ngay cả khi môi trường không bổ sung lactose, còn các gene M, N và P có mức biểu hiện tăng dần qua các lần đo.", ans: true, exp: "Q = lacI (biểu hiện thường xuyên); M, N, P = lacZ, Y, A." },
+            { k: "c", text: "Tại thời điểm đo lần thứ năm, nồng độ lactose trong môi trường nuôi cấy là cao nhất.", ans: false, exp: "Lactose chỉ bổ sung 1 lần rồi giảm dần do bị enzyme phân giải." },
+            { k: "d", text: "Nếu gene Q đột biến mất chức năng, kết quả đo ở mỗi lần của các gene M, N, P sẽ không có gì thay đổi như thí nghiệm trên.", ans: false, exp: "Mất chức năng lacI → không có protein ức chế → M, N, P phiên mã mạnh ngay từ lần đo 1." }
+          ]
+        },
+        {
+          id: "d1-p2-3", src: "Đề 1",
+          q: "Một số hợp chất có thể gây đột biến gene do làm thay đổi cách bắt cặp của các base trong DNA:\n• 5-BU: có thể bắt cặp với A hoặc G.\n• EMS: làm biến đổi G khiến nó tạo liên kết bổ sung với T, hoặc biến đổi T liên kết với G.\n• HA: làm biến đổi C khiến nó tạo liên kết bổ sung với A.\nBảng khả năng gây 3 dạng đột biến điểm: Đột biến 1 (5-BU: +, EMS: +, HA: -); Đột biến 2 (5-BU: +, EMS: +, HA: +); Đột biến 3 (cả 3 đều -). Hãy xác định mỗi phát biểu sau là đúng hay sai.",
+          items: [
+            { k: "a", text: "Với cả ba chất, đột biến gene chỉ được hình thành sau khi DNA tái bản.", ans: true, exp: "Cơ chế gây đột biến do bắt cặp nhầm chỉ được cố định thành cặp nu đột biến sau khi DNA tái bản." },
+            { k: "b", text: "Đột biến 1 là đột biến dạng thay thế cặp A–T thành cặp G–C.", ans: true, exp: "5-BU và EMS gây A–T → G–C, HA không gây được dạng này." },
+            { k: "c", text: "Đột biến 2 là đột biến dạng thay thế cặp G–C thành cặp A–T.", ans: true, exp: "HA chỉ gây G–C → A–T, cả 5-BU và EMS cũng gây được." },
+            { k: "d", text: "Bảng số liệu đủ để kết luận đột biến 3 thường gây hậu quả ít nghiêm trọng hơn hai dạng đột biến còn lại.", ans: false, exp: "Bảng chỉ cho biết tác nhân gây đột biến, không đủ dữ kiện kết luận mức độ nghiêm trọng." }
+          ]
+        },
+        {
+          id: "d1-p2-4", src: "Đề 1",
+          q: "Ở gà tây, màu lông có ba kiểu hình gồm đen (B), vàng (Y) và đen – vàng (BY). Giả thuyết tính trạng do một locus gene chi phối. Kết quả các phép lai (% mỗi loại kiểu hình):",
+          table: {
+            head: ["STT", "Phép lai", "B (%)", "Y (%)", "BY (%)"],
+            rows: [
+              ["1", "B × Y", "100", "0", "0"],
+              ["2", "B × B", "75", "25", "0"],
+              ["3", "BY × BY", "0", "0", "100"],
+              ["4", "B × Y", "50", "25", "25"],
+              ["5", "Y × BY", "0", "50", "50"],
+              ["6", "Y × Y", "0", "75", "25"]
+            ]
+          },
+          items: [
+            { k: "a", text: "Lông đen là đặc điểm trội hoàn toàn so với lông vàng và lông đen – vàng.", ans: true, exp: "Thứ tự trội hoàn toàn: B > Y > BY." },
+            { k: "b", text: "Lông vàng là đặc điểm trội hoàn toàn so với lông đen – vàng.", ans: true, exp: "Phép lai 6 (Y × Y → 75% Y : 25% BY) chứng tỏ Y > BY." },
+            { k: "c", text: "Những cá thể lông đen – vàng phần nhiều mang kiểu gene dị hợp tử.", ans: false, exp: "BY là tính trạng lặn nhất nên mang kiểu gene đồng hợp lặn." },
+            { k: "d", text: "Kết quả thu được ủng hộ giả thuyết màu lông ở loài này do một locus gene chi phối.", ans: true, exp: "Các tỉ lệ 3:1, 1:1, 2:1:1 đều phù hợp quy luật 1 locus gồm 3 allele." }
+          ]
+        },
+
+        // --- ĐỀ 2 ---
+        {
+          id: "d2-p2-1", src: "Đề 2",
+          q: "Một nhóm nhà khoa học đo lượng mRNA tương đối của 3 gene G1 (globin), G2 (insulin), G3 (enzyme hô hấp tế bào) ở 3 loại tế bào từ cùng một người:",
+          table: {
+            head: ["Gene", "Hồng cầu chưa trưởng thành", "Tế bào β tuyến tụy", "Tế bào cơ"],
+            rows: [
+              ["G1 (globin)", "++++", "–", "–"],
+              ["G2 (insulin)", "–", "++++", "–"],
+              ["G3 (enzyme hô hấp)", "++", "++", "+++"]
+            ]
+          },
+          items: [
+            { k: "a", text: "Các gene khác nhau được biểu hiện không giống nhau trong cùng một loại tế bào của cơ thể.", ans: true, exp: "Sự biểu hiện gene mang tính đặc thù mô/tế bào." },
+            { k: "b", text: "Trong tế bào β của tuyến tụy, cả ba gene G1, G2, G3 đều được phiên mã.", ans: false, exp: "Trong tế bào β tuyến tụy không có mRNA của gene G1." },
+            { k: "c", text: "Tế bào hồng cầu chưa trưởng thành không có gene G2, do đó không tìm thấy mRNA của gene này.", ans: false, exp: "Các tế bào sinh dưỡng cùng cơ thể có bộ gene giống nhau; G2 vẫn có mặt nhưng không được phiên mã." },
+            { k: "d", text: "Từ kết quả nghiên cứu, có thể đưa ra nhận xét rằng: tế bào cơ có nhu cầu năng lượng cao hơn hai loại tế bào còn lại.", ans: true, exp: "Lượng mRNA của G3 (enzyme hô hấp) ở tế bào cơ cao nhất (+++)." }
+          ]
+        },
+        {
+          id: "d2-p2-2", src: "Đề 2",
+          q: "Vi khuẩn Bacillus thuringiensis (Bt) có gene cry mã hóa protein Cry gây độc cho sâu hại. Bằng công nghệ chuyển gene qua trung gian Agrobacterium tumefaciens, người ta tạo ra giống ngô Bt kháng sâu. Mỗi phát biểu sau là đúng hay sai?",
+          imgSlot: { id: "d2-p2-2", label: "Sơ đồ chuyển gene cry tạo ngô Bt (Đề 2, trang 3)", file: "img/de2-p2-cau2.png" },
+          items: [
+            { k: "a", text: "Sau khi gene cry gắn thành công vào plasmid, phân tử DNA tái tổ hợp được đưa trở lại vào tế bào vi khuẩn A. tumefaciens.", ans: true, exp: "Plasmid tái tổ hợp được biến nạp vào A. tumefaciens để vi khuẩn chuyển gene vào tế bào ngô." },
+            { k: "b", text: "Nếu cây ngô mang gene cry tại một locus trên một trong hai nhiễm sắc thể tương đồng tự thụ phấn, theo lí thuyết, tất cả cây con đều mang gene cry.", ans: false, exp: "Cây dị hợp (Aa) tự thụ phấn cho 3/4 đời con mang gene cry và 1/4 không mang." },
+            { k: "c", text: "Để tế bào ngô tổng hợp protein Cry, gene cry phải được phiên mã và mRNA tạo thành phải được dịch mã.", ans: true, exp: "Theo cơ chế biểu hiện gene: phiên mã → mRNA → dịch mã → protein." },
+            { k: "d", text: "Trồng giống ngô Bt có thể giảm thiệt hại do sâu đục thân, qua đó làm giảm nhu cầu phun thuốc hóa học để phòng trừ nhóm sâu này.", ans: true, exp: "Cây tự tạo protein diệt sâu nên giảm nhu cầu phun thuốc trừ sâu hóa học." }
+          ]
+        },
+        {
+          id: "d2-p2-3", src: "Đề 2",
+          q: "Ở một loài thực vật giả định, con đường sinh hóa tổng hợp sắc tố: Chất I (trắng) --(Enzyme A/Allele A)--> Chất II (trắng) --(Enzyme B/Allele B)--> Chất III (đỏ). Allele a, b là lặn mất chức năng. Nếu không có đột biến, mỗi phát biểu sau là đúng hay sai?",
+          items: [
+            { k: "a", text: "Hai gene A/a và B/b tương tác theo kiểu cộng gộp để hình thành màu hoa.", ans: false, exp: "Đây là tương tác bổ sung (phải có đồng thời cả A và B mới tạo chất III màu đỏ)." },
+            { k: "b", text: "Một cây không có khả năng sản xuất chất III thì sẽ có hoa màu trắng.", ans: true, exp: "Chỉ tích lũy chất I hoặc chất II đều cho hoa trắng." },
+            { k: "c", text: "Phép lai AaBb × aabb cho đời con có khoảng một nửa cây có hoa đỏ.", ans: false, exp: "AaBb × aabb → chỉ 1/4 = 25% AaBb có hoa đỏ." },
+            { k: "d", text: "Cho hai dòng hoa trắng thuần chủng lai với nhau thu được F1 toàn hoa đỏ, nếu F1 tự thụ phấn thì F2 có khoảng 1/16 cây hoa đỏ thuần chủng.", ans: true, exp: "AAbb × aaBB → F1 AaBb → F2 có 1/16 AABB (hoa đỏ thuần chủng)." }
+          ]
+        },
+        {
+          id: "d2-p2-4", src: "Đề 2",
+          q: "Ở đậu Hà Lan, allele A quy định hoa tím trội hoàn toàn so với allele a quy định hoa trắng. Mendel cho các cây F1 hoa tím (từ hai dòng thuần chủng hoa tím và hoa trắng) tự thụ phấn, thu được F2 gồm 705 cây hoa tím và 224 cây hoa trắng. Theo lí thuyết, mỗi phát biểu sau là đúng hay sai?",
+          items: [
+            { k: "a", text: "Cây hoa tím F1 đã cho hai loại giao tử với tỉ lệ như nhau.", ans: true, exp: "F1 (Aa) giảm phân cho 1/2 A : 1/2 a." },
+            { k: "b", text: "Tỉ lệ kiểu hình ở F2 xấp xỉ 3 cây hoa tím : 1 cây hoa trắng.", ans: true, exp: "705 : 224 ≈ 3,15 : 1 ≈ 3 : 1." },
+            { k: "c", text: "Nếu đem F1 lai ngược lại với cây hoa tím P, đời con sẽ có toàn hoa tím.", ans: true, exp: "Aa × AA → 100% A- (hoa tím)." },
+            { k: "d", text: "Trong số các cây hoa tím ở F2, cây thuần chủng chiếm khoảng 1/4.", ans: false, exp: "Trong số hoa tím F2 (1 AA : 2 Aa), cây thuần chủng AA chiếm 1/3 (1/4 là tính trên toàn bộ F2)." }
+          ]
+        }
+      ],
+
+      p3: [
+        // --- ĐỀ 1 ---
+        {
+          id: "d1-p3-1", src: "Đề 1",
+          q: "Xét một vị trí xác định trên gene, có tối đa bao nhiêu trường hợp đột biến thay thế cặp nucleotide tại vị trí này bằng một cặp nucleotide khác?",
+          ans: ["3"],
+          exp: "Tại 1 cặp base xác định có 4 loại cặp base → thay bằng cặp khác có 4 − 1 = 3 trường hợp."
+        },
+        {
+          id: "d1-p3-2", src: "Đề 1",
+          q: "Trong mô hình điều hòa operon lac, xét các sự kiện sau khi môi trường thiếu glucose và được bổ sung lactose. Hãy ghi liền thứ tự phù hợp:\n(1) Một phần lactose chuyển thành allolactose. Allolactose gắn và đổi cấu hình protein ức chế.\n(2) Các enzyme β-galactosidase, permease và transacetylase được tổng hợp tốc độ cao.\n(3) RNA polymerase khởi động phiên mã các gene cấu trúc.\n(4) Protein ức chế mất khả năng gắn và rời vùng vận hành.",
+          ans: ["1432"],
+          exp: "Thứ tự: allolactose làm biến đổi protein ức chế (1) → rời vùng O (4) → RNA pol phiên mã (3) → dịch mã enzyme (2)."
+        },
+        {
+          id: "d1-p3-3", src: "Đề 1",
+          q: "Ở một loài động vật, một locus trên NST thường có 4 allele A1, A2, A3, A4. Bảng kiểu gene của 5 cá thể (1 bố và 4 con cùng cặp bố mẹ): (1) A1A3; (2) A3A4; (3) A2A3; (4) A2A4; (5) A1A2. Hãy xác định kiểu gene của mẹ và ghi liền chỉ số allele theo thứ tự tăng dần.",
+          ans: ["14"],
+          exp: "Bố là cá thể 3 (A2A3); các con (1, 2, 4, 5) nhận từ mẹ allele A1 hoặc A4 → kiểu gene mẹ là A1A4 → 14."
+        },
+        {
+          id: "d1-p3-4", src: "Đề 1",
+          q: "Ở ruồi giấm có 7 thể đột biến mất đoạn (A → G) trên một NST liên quan đến 7 gene (1 → 7). Hãy viết liền thứ tự 4 gene đầu tiên tính từ vị trí gần đầu mút đánh dấu mũi tên (bên phải).",
+          imgSlot: { id: "d1-p3-4", label: "Sơ đồ 7 thể đột biến mất đoạn NST (Đề 1, trang 4)", file: "img/de1-p3-cau4.png" },
+          ans: ["6174"],
+          exp: "Thứ tự gene từ trái sang phải: 5 – 3 – 2 – 4 – 7 – 1 – 6 → tính từ đầu mút mũi tên (bên phải) là 6, 1, 7, 4 → 6174."
+        },
+        {
+          id: "d1-p3-5", src: "Đề 1",
+          q: "Trong hệ nhóm máu ABO, cặp bố mẹ nào sau đây có nhiều khả năng sinh con nhóm máu AB nhất? Ghi STT (1–4).\n1: Bố A × Mẹ O | 2: Bố AB × Mẹ O | 3: Bố AB × Mẹ B | 4: Bố B × Mẹ O",
+          ans: ["3"],
+          exp: "Cặp 3 (AB × B): nếu mẹ BB thì con AB chiếm 50% (cao nhất); nếu mẹ BO thì con AB chiếm 25%."
+        },
+        {
+          id: "d1-p3-6", src: "Đề 1",
+          q: "Bố mẹ cùng có nhóm máu A sinh con trai đầu lòng có nhóm máu O. Khả năng một người con tiếp theo của họ có nhóm máu A là bao nhiêu %? (Làm tròn đến hàng đơn vị)",
+          ans: ["75", "75%"],
+          exp: "P: IAIO × IAIO → đời con có 3/4 = 75% nhóm máu A."
+        },
+
+        // --- ĐỀ 2 ---
+        {
+          id: "d2-p3-1", src: "Đề 2",
+          q: "Trong bảng mã di truyền phổ biến, có bao nhiêu codon mã hoá amino acid?",
+          ans: ["61"],
+          exp: "Tổng 64 codon − 3 codon kết thúc (UAA, UAG, UGA) = 61 codon mã hóa amino acid."
+        },
+        {
+          id: "d2-p3-2", src: "Đề 2",
+          q: "Xét các gene liên quan đến operon lac: 1 – lacI; 2 – lacZ; 3 – lacY; 4 – lacA. Khi môi trường có mặt lactose và vắng mặt glucose, những gene nào sẽ được biểu hiện ở mức độ cao? (Ghi liền theo thứ tự tăng dần)",
+          ans: ["234"],
+          exp: "Operon lac mở → 3 gene cấu trúc lacZ (2), lacY (3), lacA (4) phiên mã mạnh → 234."
+        },
+        {
+          id: "d2-p3-3", src: "Đề 2",
+          q: "Ở một giống chuột, lông vàng (Y) trội hoàn toàn so với lông trắng (y); kiểu gene YY gây chết ở giai đoạn phôi. Một phép lai giữa các cặp chuột bố mẹ lông vàng tạo tổng cộng 100 hợp tử. Theo lí thuyết, đàn chuột con sống sót sẽ có bao nhiêu cá thể lông vàng?",
+          ans: ["50"],
+          exp: "P: Yy × Yy → 25 YY (chết phôi) : 50 Yy (lông vàng) : 25 yy (lông trắng) → 50 cá thể lông vàng."
+        },
+        {
+          id: "d2-p3-4", src: "Đề 2",
+          q: "Một đoạn sợi nhiễm sắc thể ở người chứa 6 nucleosome thì theo lí thuyết, đoạn này sẽ có tổng cộng bao nhiêu phân tử protein histone?",
+          ans: ["48"],
+          exp: "Mỗi nucleosome có lõi gồm 8 phân tử histone → 6 × 8 = 48."
+        },
+        {
+          id: "d2-p3-5", src: "Đề 2",
+          q: "Xét 4 bước trong quy trình tạo bò chuyển gene bằng vi tiêm:\n(1) Thụ tinh trong ống nghiệm để tạo hợp tử.\n(2) Chuyển phôi vào tử cung của bò nhận phôi.\n(3) Vi tiêm DNA mang gene cần chuyển vào hợp tử.\n(4) Nuôi hợp tử đã vi tiêm cho phát triển thành phôi.\nViết liền thứ tự đúng các bước.",
+          ans: ["1342"],
+          exp: "Thụ tinh ống nghiệm (1) → vi tiêm DNA (3) → nuôi thành phôi (4) → chuyển phôi vào bò nhận (2) → 1342."
+        },
+        {
+          id: "d2-p3-6", src: "Đề 2",
+          q: "Cho cây AaBbCc tự thụ phấn (các gene phân li độc lập, trội hoàn toàn). Tỉ lệ cây biểu hiện cả ba tính trạng trội ở đời con là bao nhiêu? (Làm tròn 02 chữ số thập phân)",
+          ans: ["0.42", "0,42"],
+          exp: "A-B-C- = (3/4)^3 = 27/64 = 0,421875 ≈ 0,42."
+        }
+      ]
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let mode = "mix";
+    let submitted = false;
+    let current = { p1: [], p2: [], p3: [] };
+    let answers = { p1: {}, p2: {}, p3: {} };
+    const localImages = {};
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function fmtScore(n) {
+      return n.toFixed(2).replace(".", ",");
+    }
+
+    function normSA(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, "").replace(",", ".");
+    }
+
+    function filterByMode(list) {
+      if (mode === "de1") return list.filter(x => x.src === "Đề 1");
+      if (mode === "de2") return list.filter(x => x.src === "Đề 2");
+      return list.slice();
+    }
+
+    function buildQuiz() {
+      submitted = false;
+      answers = { p1: {}, p2: {}, p3: {} };
+      document.getElementById("resultBanner").classList.remove("show");
+      document.getElementById("submitBtn").style.display = "inline-flex";
+
+      current.p1 = shuffle(filterByMode(DATA.p1)).map(q => {
+        const opts = shuffle(q.opts);
+        return { ...q, shuffledOpts: opts };
+      });
+      // Part II keeps a/b/c/d order fixed as requested (3B)
+      current.p2 = shuffle(filterByMode(DATA.p2));
+      current.p3 = shuffle(filterByMode(DATA.p3));
+
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderImgSlot(slot) {
+      if (!slot) return "";
+      const preview = localImages[slot.id]
+        ? `<img src="${localImages[slot.id]}" alt="${slot.label}" />`
+        : "";
+      return `
+        <div class="img-slot" id="slot-${slot.id}">
+          <div class="img-slot-top">
+            <span>🖼️ <strong>${slot.label}</strong> · Khi up GitHub, đặt ảnh tại <code>${slot.file}</code></span>
+            <label class="img-upload-btn">
+              Chọn ảnh từ máy
+              <input type="file" accept="image/*" hidden data-slot="${slot.id}" class="img-file-input" />
+            </label>
+          </div>
+          ${preview}
+        </div>
+      `;
+    }
+
+    function renderTable(tbl) {
+      if (!tbl) return "";
+      const th = tbl.head.map(h => `<th>${h}</th>`).join("");
+      const trs = tbl.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+      return `<table class="data-table"><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table>`;
+    }
+
+    function render() {
+      const container = document.getElementById("quizContainer");
+      let html = "";
+
+      // PART I
+      html += `<div class="section-header"><h2>Phần I – Trắc nghiệm nhiều lựa chọn (${current.p1.length} câu)</h2><span>0,25 điểm / câu</span></div>`;
+      current.p1.forEach((q, idx) => {
+        const userAns = answers.p1[q.id];
+        html += `<article class="q-card" id="q-p1-${idx}">
+          <div class="q-meta">
+            <span class="q-tag">Phần I · Câu ${idx + 1}</span>
+            <span class="q-src">${q.src}</span>
+          </div>
+          <div class="q-text">${q.q}</div>
+          ${renderImgSlot(q.imgSlot)}
+          <div class="options">
+            ${q.shuffledOpts.map((opt, oi) => {
+              let cls = "opt";
+              if (submitted) {
+                cls += " locked";
+                if (opt === q.ans) cls += " correct";
+                else if (opt === userAns && opt !== q.ans) cls += " wrong";
+              } else if (opt === userAns) {
+                cls += " selected";
+              }
+              return `<button type="button" class="${cls}" data-part="p1" data-qid="${q.id}" data-val="${opt.replace(/"/g, "&quot;")}">
+                <span class="opt-letter">${LETTERS[oi]}</span>
+                <span>${opt}</span>
+              </button>`;
+            }).join("")}
+          </div>
+          ${submitted ? `<div class="explain"><strong>Đáp án đúng: ${q.ans}</strong> — ${q.exp}</div>` : ""}
+        </article>`;
+      });
+
+      // PART II
+      html += `<div class="section-header"><h2>Phần II – Trắc nghiệm Đúng / Sai (${current.p2.length} câu)</h2><span>Đúng 1/2/3/4 ý: 0,1 / 0,25 / 0,5 / 1,0 điểm</span></div>`;
+      current.p2.forEach((q, idx) => {
+        const uMap = answers.p2[q.id] || {};
+        html += `<article class="q-card" id="q-p2-${idx}">
+          <div class="q-meta">
+            <span class="q-tag">Phần II · Câu ${idx + 1}</span>
+            <span class="q-src">${q.src}</span>
+          </div>
+          <div class="q-text">${q.q}</div>
+          ${renderImgSlot(q.imgSlot)}
+          ${renderTable(q.table)}
+          <div class="tf-list">
+            ${q.items.map(it => {
+              const uv = uMap[it.k];
+              let rowCls = "tf-row";
+              if (submitted) rowCls += (uv === it.ans ? " correct" : " wrong");
+              return `<div class="${rowCls}">
+                <div>
+                  <strong>${it.k})</strong> ${it.text}
+                  ${submitted ? `<div style="font-size:12.5px;margin-top:4px;color:var(--text-muted)"><em>Đáp án: ${it.ans ? "Đúng" : "Sai"}</em> — ${it.exp}</div>` : ""}
+                </div>
+                <div class="tf-btns">
+                  <button type="button" class="tf-btn ${uv === true ? "selected-t" : ""}" data-part="p2" data-qid="${q.id}" data-key="${it.k}" data-val="true">Đúng</button>
+                  <button type="button" class="tf-btn ${uv === false ? "selected-f" : ""}" data-part="p2" data-qid="${q.id}" data-key="${it.k}" data-val="false">Sai</button>
+                </div>
+              </div>`;
+            }).join("")}
+          </div>
+        </article>`;
+      });
+
+      // PART III
+      html += `<div class="section-header"><h2>Phần III – Trả lời ngắn (${current.p3.length} câu)</h2><span>0,25 điểm / câu</span></div>`;
+      current.p3.forEach((q, idx) => {
+        const uv = answers.p3[q.id] || "";
+        const isOk = submitted && q.ans.map(normSA).includes(normSA(uv));
+        let inCls = "sa-input";
+        if (submitted) inCls += (isOk ? " correct" : " wrong");
+        html += `<article class="q-card" id="q-p3-${idx}">
+          <div class="q-meta">
+            <span class="q-tag">Phần III · Câu ${idx + 1}</span>
+            <span class="q-src">${q.src}</span>
+          </div>
+          <div class="q-text">${q.q}</div>
+          ${renderImgSlot(q.imgSlot)}
+          <div class="sa-row">
+            <input type="text" class="${inCls}" placeholder="Nhập đáp án..." value="${uv.replace(/"/g, "&quot;")}" data-part="p3" data-qid="${q.id}" ${submitted ? "disabled" : ""} />
+          </div>
+          ${submitted ? `<div class="explain"><strong>Đáp án đúng: ${q.ans[0]}</strong> — ${q.exp}</div>` : ""}
+        </article>`;
+      });
+
+      container.innerHTML = html;
+      bindQuizEvents();
+      renderSidebar();
+    }
+
+    function bindQuizEvents() {
+      document.querySelectorAll(".opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (submitted) return;
+          answers.p1[btn.dataset.qid] = btn.dataset.val;
+          const group = btn.parentElement.querySelectorAll(".opt");
+          group.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          renderSidebar();
+        });
+      });
+
+      document.querySelectorAll(".tf-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (submitted) return;
+          const qid = btn.dataset.qid;
+          const key = btn.dataset.key;
+          const val = btn.dataset.val === "true";
+          if (!answers.p2[qid]) answers.p2[qid] = {};
+          answers.p2[qid][key] = val;
+          const sibs = btn.parentElement.querySelectorAll(".tf-btn");
+          sibs.forEach(b => b.classList.remove("selected-t", "selected-f"));
+          btn.classList.add(val ? "selected-t" : "selected-f");
+          renderSidebar();
+        });
+      });
+
+      document.querySelectorAll(".sa-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          answers.p3[inp.dataset.qid] = inp.value;
+          renderSidebar();
+        });
+      });
+
+      document.querySelectorAll(".img-file-input").forEach(inp => {
+        inp.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const slotId = inp.dataset.slot;
+          const url = URL.createObjectURL(file);
+          localImages[slotId] = url;
+          const slot = document.getElementById("slot-" + slotId);
+          let img = slot.querySelector("img");
+          if (!img) {
+            img = document.createElement("img");
+            slot.appendChild(img);
+          }
+          img.src = url;
+        });
+      });
+    }
+
+    function countP2Correct(q) {
+      const uMap = answers.p2[q.id] || {};
+      return q.items.reduce((acc, it) => acc + (uMap[it.k] === it.ans ? 1 : 0), 0);
+    }
+
+    function tfPoints(k) {
+      if (k === 1) return 0.1;
+      if (k === 2) return 0.25;
+      if (k === 3) return 0.5;
+      if (k === 4) return 1.0;
+      return 0;
+    }
+
+    function renderSidebar() {
+      const n1 = document.getElementById("navP1");
+      const n2 = document.getElementById("navP2");
+      const n3 = document.getElementById("navP3");
+
+      let done = 0;
+      const total = current.p1.length + current.p2.length + current.p3.length;
+
+      n1.innerHTML = current.p1.map((q, i) => {
+        let cls = "nav-num";
+        const uv = answers.p1[q.id];
+        if (uv) done++;
+        if (submitted) cls += (uv === q.ans ? " ok" : " bad");
+        else if (uv) cls += " done";
+        return `<button class="${cls}" onclick="document.getElementById('q-p1-${i}').scrollIntoView({behavior:'smooth'})">${i + 1}</button>`;
+      }).join("");
+
+      n2.innerHTML = current.p2.map((q, i) => {
+        let cls = "nav-num";
+        const uMap = answers.p2[q.id] || {};
+        const answeredAll = Object.keys(uMap).length === 4;
+        if (answeredAll) done++;
+        if (submitted) {
+          const c = countP2Correct(q);
+          cls += (c === 4 ? " ok" : c > 0 ? " partial" : " bad");
+        } else if (answeredAll) cls += " done";
+        return `<button class="${cls}" onclick="document.getElementById('q-p2-${i}').scrollIntoView({behavior:'smooth'})">${i + 1}</button>`;
+      }).join("");
+
+      n3.innerHTML = current.p3.map((q, i) => {
+        let cls = "nav-num";
+        const uv = (answers.p3[q.id] || "").trim();
+        if (uv) done++;
+        if (submitted) cls += (q.ans.map(normSA).includes(normSA(uv)) ? " ok" : " bad");
+        else if (uv) cls += " done";
+        return `<button class="${cls}" onclick="document.getElementById('q-p3-${i}').scrollIntoView({behavior:'smooth'})">${i + 1}</button>`;
+      }).join("");
+
+      document.getElementById("progressText").textContent = `Đã làm ${done}/${total} câu`;
+      document.getElementById("progressFill").style.width = `${total ? (done / total) * 100 : 0}%`;
+    }
+
+    function submitQuiz() {
+      if (submitted) return;
+      submitted = true;
+
+      let s1 = 0, s2 = 0, s3 = 0;
+      current.p1.forEach(q => { if (answers.p1[q.id] === q.ans) s1 += 0.25; });
+      current.p2.forEach(q => { s2 += tfPoints(countP2Correct(q)); });
+      current.p3.forEach(q => {
+        if (q.ans.map(normSA).includes(normSA(answers.p3[q.id]))) s3 += 0.25;
+      });
+
+      const maxTotal = (mode === "mix") ? 20 : 10;
+      const total = s1 + s2 + s3;
+      const scaled = (total / maxTotal) * 10;
+
+      document.getElementById("totalScore").textContent =
+        mode === "mix"
+          ? `${fmtScore(scaled)} / 10,00`
+          : `${fmtScore(total)} / 10,00`;
+
+      document.getElementById("scoreNote").textContent =
+        mode === "mix"
+          ? `Điểm gốc 2 đề gộp: ${fmtScore(total)} / 20,00 (đã quy đổi về thang 10)`
+          : `Chấm chuẩn thang mới Bộ GD&ĐT (P1: ${fmtScore(current.p1.length * 0.25)} · P2: ${fmtScore(current.p2.length * 1)} · P3: ${fmtScore(current.p3.length * 0.25)})`;
+
+      document.getElementById("p1Score").textContent = `${fmtScore(s1)} / ${fmtScore(current.p1.length * 0.25)}`;
+      document.getElementById("p2Score").textContent = `${fmtScore(s2)} / ${fmtScore(current.p2.length * 1.0)}`;
+      document.getElementById("p3Score").textContent = `${fmtScore(s3)} / ${fmtScore(current.p3.length * 0.25)}`;
+
+      document.getElementById("resultBanner").classList.add("show");
+      document.getElementById("submitBtn").style.display = "none";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Mode buttons
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mode = btn.dataset.mode;
+        buildQuiz();
+      });
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", buildQuiz);
+    document.getElementById("retryBtn").addEventListener("click", buildQuiz);
+    document.getElementById("submitBtn").addEventListener("click", submitQuiz);
+
+    // Dark mode
+    const themeBtn = document.getElementById("themeBtn");
+    function setTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "☀️ Light" : "🌙 Dark";
+      try { localStorage.setItem("sinh12_theme", t); } catch (e) {}
+    }
+    try {
+      const saved = localStorage.getItem("sinh12_theme");
+      if (saved === "dark" || saved === "light") setTheme(saved);
+    } catch (e) {}
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    buildQuiz();
+  </script>
+</body>
+</html>
