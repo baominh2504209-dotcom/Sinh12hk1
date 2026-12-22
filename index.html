@@ -1198,25 +1198,11 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderImgSlot(slot) {
-      if (!slot) return "";
-      const preview = localImages[slot.id]
-        ? `<img src="${localImages[slot.id]}" alt="${slot.label}" />`
-        : "";
-      return `
-        <div class="img-slot" id="slot-${slot.id}">
-          <div class="img-slot-top">
-            <span>🖼️ <strong>${slot.label}</strong> · Khi up GitHub, đặt ảnh tại <code>${slot.file}</code></span>
-            <label class="img-upload-btn">
-              Chọn ảnh từ máy
-              <input type="file" accept="image/*" hidden data-slot="${slot.id}" class="img-file-input" />
-            </label>
-          </div>
-          ${preview}
-        </div>
-      `;
-    }
-
+      function renderImgSlot(slot) {
+  if (!slot) return "";
+  return `<img src="${slot.file}" alt="${slot.label}" style="max-width:100%; border-radius:10px; margin:10px 0 14px;" />`;
+      }
+    
     function renderTable(tbl) {
       if (!tbl) return "";
       const th = tbl.head.map(h => `<th>${h}</th>`).join("");
